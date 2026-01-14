@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contoh Penambahan Input ke Body</title>
+    <style>
+        label {
+            display: block;
+            margin-bottom: 5px; 
+        }
+        input, button {
+            margin-bottom: 5px; 
+        } 
+    </style>
+</head>
+<body>
+    <form id="survey-form"></form>
+    
+    <p>lihat hasil survey <a href="table.html">disini</a></p>
+
+    <script>
+        const form = document.getElementById("survey-form");
+
+        function addLabelAndInput(question, inputType, inputId, inputName, isRequired = false) {
+            const label = document.createElement("label");
+            label.setAttribute("for", inputId);
+            label.textContent = question;
+
+            const input = document.createElement("input");
+            input.type = inputType;
+            input.id = inputId;
+            input.name = inputName;
+            if (isRequired) {
+                input.required = true;
+            }
+
+            form.appendChild(label);
+            form.appendChild(input);
+        }
+
+        function addRadioInput(question, inputName, options) {
+            const label = document.createElement("label");
+            label.textContent = question;
+
+            form.appendChild(label);
+
+            options.forEach(option => {
+                const radioInput = document.createElement("input");
+                radioInput.type = "radio";
+                radioInput.id = option.id;
+                radioInput.name = inputName;
+                radioInput.value = option.value;
+
+                const optionLabel = document.createElement("label");
+                optionLabel.setAttribute("for", option.id);
+                optionLabel.textContent = option.label;
+
+                form.appendChild(radioInput);
+                form.appendChild(optionLabel);
+            });
+        }
+
+        const addCheckboxInput = (question, inputName, options) => {
+            const label = document.createElement("label");
+            label.textContent = question;
+
+            form.appendChild(label);
+
+            options.forEach(option => {
+                const checkboxInput = document.createElement("input");
+                checkboxInput.type = "checkbox";
+                checkboxInput.id = option.id;
+                checkboxInput.name = inputName;
+                checkboxInput.value = option.value;
+
+                const optionLabel = document.createElement("label");
+                optionLabel.setAttribute("for", option.id);
+                optionLabel.textContent = option.label;
+
+                form.appendChild(checkboxInput);
+                form.appendChild(optionLabel);
+            });
+        };
+
+        function addSubmitButton() {
+            const submitButton = document.createElement("button");
+            submitButton.type = "submit";
+            submitButton.textContent = "Kirim";
+            form.appendChild(submitButton);
+        }
+
+        addLabelAndInput("Apa nama anda?", "text", "name", "name", true);
+        addLabelAndInput("Apa alamat anda?", "text", "address", "address", true);
+        addLabelAndInput("Berapa umur anda?", "number", "age", "age", true);
+        
+        addRadioInput("Apa jenis kelamin anda?", "gender", [
+            { id: "gender_male", value: "laki-laki", label: "Laki-laki" },
+            { id: "gender_female", value: "perempuan", label: "Perempuan" }
+        ]);
+
+        addRadioInput("Apakah anda perokok?", "smoke", [
+            { id: "smoke_yes", value: "ya", label: "Ya" },
+            { id: "smoke_no", value: "tidak", label: "Tidak" }
+        ]);
+
+        const smoking = document.querySelector('input[name="smoke"]');
+        smoking.addEventListener("change", () => {
+            if (smoking.value === "ya") {
+                addCheckboxInput("Jika anda perokok, rokok apa yang anda pernah coba?", "cigarette", [
+                    { id: "cigarette1", value: "Gudang Garam Filter", label: "Gudang Garam Filter" },
+                    { id: "cigarette2", value: "Lucky Strike", label: "Lucky Strike" },
+                    { id: "cigarette3", value: "Marlboro", label: "Marlboro" },
+                    { id: "cigarette4", value: "Esse", label: "Esse" }
+                ]);
+            } 
+        });
+
+        addSubmitButton();
+    </script>
+</body>
+</html>
